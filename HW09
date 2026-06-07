@@ -1,0 +1,52 @@
+/*
+Program Name: Temperature Conversion
+Purpose: Converts Celsius temperatures to Farenheit temperatures
+Author: Shaun Entrekin
+Date Last Modified: 6/6/2026
+*/
+
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+int main () {
+char choice;
+    double temperature;
+    double convertedTemp;
+
+    // menu
+    cout << "Enter C (or c) to convert Celsius to Fahrenheit "
+         << "or F (or f) to convert Fahrenheit to Celsius: ";
+    cin >> choice;
+
+    cout << "Enter the temperature: ";
+    cin >> temperature;
+
+    // Make output to one decimal place
+    cout << fixed << setprecision(1);
+
+    if (choice == 'C' || choice == 'c')
+    {
+        // Celsius to Fahrenheit
+        convertedTemp = (9.0 / 5.0) * temperature + 32.0;
+
+        cout << temperature << " Celsius is "
+             << convertedTemp
+             << " degrees Fahrenheit." << endl;
+    }
+    else if (choice == 'F' || choice == 'f')
+    {
+        // Fahrenheit to Celsius
+        convertedTemp = (temperature - 32.0) * 5.0 / 9.0;
+
+        cout << temperature << " Fahrenheit is "
+             << convertedTemp
+             << " degrees Celsius." << endl;
+    }
+    else
+    {
+        cout << "Error: Invalid menu selection." << endl;
+    }
+
+    return 0;
+}
